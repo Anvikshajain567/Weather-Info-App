@@ -1,0 +1,239 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fbff 0%, #edf6ff 45%, #e1efff 100%);
+    color: #1f2d3d;
+}
+
+/* ================= Welcome Page ================= */
+
+.mainbox {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+#welcomePage {
+    color: #18324a;
+}
+
+#welcomePage img {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 10px 18px rgba(47, 109, 246, 0.15));
+}
+
+#welcomePage h1 {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #12304a;
+}
+
+#welcomePage h2 {
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    margin: 0.4rem 0 1.6rem;
+    color: #4f6d86;
+}
+
+.start,
+.homebtn {
+    padding: 0.9rem 1.8rem;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #2f6df6, #4ea5ff);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 10px 25px rgba(47, 109, 246, 0.2);
+    margin-top: 100px;
+}
+
+.start:hover,
+.homebtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(47, 109, 246, 0.25);
+}
+
+/* ================= Weather Page ================= */
+
+#weatherPage {
+    padding-bottom: 2.5rem;
+    color: #23425b;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-bottom: 1px solid rgba(47, 109, 246, 0.12);
+    box-shadow: 0 8px 24px rgba(31, 45, 61, 0.08);
+    backdrop-filter: blur(8px);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #12304a !important;
+}
+
+.nav-link {
+    color: #546d82 !important;
+}
+
+.nav-link.active {
+    color: #2f6df6 !important;
+    font-weight: 600;
+}
+
+.container {
+    margin-top: 1.7rem;
+    max-width: 1180px;
+}
+
+h1.my-4,
+h2.display-6 {
+    color: #12304a;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.card {
+    border: none;
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 35px rgba(31, 45, 61, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(31, 45, 61, 0.12);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f4f9ff, #ebf5ff);
+    color: #274a6b;
+    border-bottom: 1px solid rgba(47, 109, 246, 0.12);
+    border-radius: 1.2rem 1.2rem 0 0 !important;
+}
+
+.card-body {
+    padding: 1.4rem;
+}
+
+.card-body h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.btn-outline-primary {
+    border-radius: 999px;
+    border-color: #2f6df6;
+    color: #2f6df6;
+}
+
+.btn-outline-primary:hover {
+    background: #2f6df6;
+    color: white;
+    border-color: #2f6df6;
+}
+
+.table {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(31, 45, 61, 0.08);
+}
+
+.table thead th {
+    background: #f4f9ff;
+    color: #2f6df6;
+    border-bottom: 1px solid #e4edf9;
+}
+
+.table td,
+.table th {
+    padding: 0.85rem 0.8rem;
+    vertical-align: middle;
+}
+
+.form-control {
+    border-radius: 999px;
+    border: 1px solid #dbe8f7;
+    padding: 0.7rem 1rem;
+}
+
+.btn-outline-success {
+    border-radius: 999px;
+    border-color: #2f6df6;
+    color: #2f6df6;
+    padding: 0.7rem 1rem;
+}
+
+.btn-outline-success:hover {
+    background: #2f6df6;
+    color: white;
+    border-color: #2f6df6;
+}
+
+/* ================= Error Page ================= */
+
+#errorPage {
+    color: white;
+    background: linear-gradient(135deg, #2f6df6, #4ea5ff);
+}
+
+#errorPage h1 {
+    font-size: clamp(5rem, 12vw, 8rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+#errorPage p {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+#info {
+    margin: 0.4rem 0 1.4rem;
+    max-width: 500px;
+    color: rgba(255, 255, 255, 0.92);
+    margin-left: 450px;
+    margin-top: 100px;
+    /* margin-bottom: 400px; */
+}
+
+/* ================= Responsive ================= */
+
+@media (max-width: 768px) {
+    #welcomePage h1 {
+        font-size: 2.4rem;
+    }
+
+    #welcomePage h2 {
+        font-size: 1.1rem;
+    }
+
+    .card {
+        margin-bottom: 1rem;
+    }
+
+    .container {
+        margin-top: 1rem;
+    }
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="mainbox" id="welcomePage">
+        <img src="https://cdn-icons-png.flaticon.com/512/7133/7133364.png" height="200px" width="200px">
+        <h1>Weather</h1>
+        <h2>ForeCasts</h2>
+        <button class="start" id="startBtn">Get Start</button>
+    </div>
+    <div id="weatherPage" style="display: none;">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Weather App</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About App</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            How to use?
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-disabled="true">Usage Guide</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input type="text" id="city" class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="button" id="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <h1 style="color: black" class="my-4 text-center">Weather For <span id="name">City</span></h1>
+        <main>
+            <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal">Temperature</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title">🌡️<small
+                                    class="text-body-secondary fw-light"></small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Temperature: <span id="temp"></span></li>
+                                <li>Min Temperature: <span id="temp_min"></span></li>
+                                <li>Max Temperature: <span id="temp_max"></span></li>
+                                
+                            </ul> <button type="button" class="w-100 btn btn-lg btn-outline-primary">Current Temperature
+            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal">Weather Details</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title">&#x26C5<small
+                                    class="text-body-secondary fw-light"></small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li></li>
+                                 <li>Feels Like: <span id="feels_like"></span></li>
+                                 <li>Humidity: <span id="humidity"></span></li>
+                                 <li>Pressure: <span id="pressure"></span></li>
+                               
+                            </ul> <button type="button" class="w-100 btn btn-lg btn-outline-primary">Weather Info</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal">Wind & Condition</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title">&#x1F4A7<small
+                                    class="text-body-secondary fw-light"></small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Condition: <span id="main"></span></li>
+                                 <li>Wind Speed: <span id="speed"></span></li>
+                                  <li>Direction: <span id="deg"></span></li>
+                                
+                            </ul> <button type="button" class="w-100 btn btn-lg btn-outline-primary">More Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h2 style="color: black" class="display-6 text-center mb-4">Major Cities Weather</h2>
+            <div class="table-responsive">
+                <table class="table text-center">
+                    <thead>
+                        <tr>
+                            <th style="width: 22%;"></th>
+                            <th style="width: 15%;">Temp(°C)</th>
+                            <th style="width: 15%;">Feels Like(°C)</th>
+                            <th style="width: 15%;">Humidity(%)</th>
+                            <th style="width: 15%;">Sunrise</th>
+                            <th style="width: 15%;">Sunset</th>
+                            <th style="width: 15%;">WindSpeed(m/s)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="text-start">New York</th>
+                            <td>27</td>
+                            <td>29</td>
+                            <td>65</td>
+                            <td>05:42 AM</td>
+                            <td>08:25 PM</td>
+                            <td>4.8</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">London</th>
+                            <td>21</td>
+                            <td>20</td>
+                            <td>72</td>
+                            <td>05:10 AM</td>
+                            <td>09:08 PM</td>
+                            <td>3.5</td>
+                            
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="text-start">Tokyo</th>
+                             <td>31</td>
+                            <td>34</td>
+                            <td>68</td>
+                            <td>04:45 AM</td>
+                            <td>06:55 PM</td>
+                            <td>2.9</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">Kolkata</th>
+                             <td>33</td>
+                            <td>39</td>
+                            <td>84</td>
+                            <td>05:10 AM</td>
+                            <td>06:20 PM</td>
+                            <td>5.2</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">Mumbai</th>
+                             <td>29</td>
+                            <td>34</td>
+                            <td>88</td>
+                            <td>06:08 AM</td>
+                            <td>07:18 PM</td>
+                            <td>6.4</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-start">Delhi</th>
+                             <td>36</td>
+                            <td>41</td>
+                            <td>58</td>
+                            <td>05:39 AM</td>
+                            <td>08:35 PM</td>
+                            <td>3.8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    </div>
+    <div class="mainbox" id="errorPage" style="display: none;">
+        <h1>404</h1>
+        <p>Oops! Page Not Found.</p>
+        <p id="info">The page you're looking for doesn't exist or has been removed.</p>
+        <button class="homebtn" id="homeBtn">Go Home</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
